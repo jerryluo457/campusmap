@@ -1,25 +1,31 @@
-startServer:
-	javac HashtableMap.java;
-	javac -cp .:../junit5.jar DijkstraGraph.java;
-	java -jar ../junit5.jar -cp . -c DijkstraGraph;
-	javac Frontend.java;
-	javac Backend.java;
+# Define the main class
+MAIN = WebApp
 
-	javac -cp .:../junit5.jar WebApp.java;
-	java -jar ../junit5.jar -cp . -c WebApp
+# Define source files (Core App only, ignoring Tests and Placeholders)
+# We manually list the essential files to avoid picking up the junk files
+SOURCES = \
+    WebApp.java \
+    Backend.java \
+    BackendInterface.java \
+    Frontend.java \
+    FrontendInterface.java \
+    DijkstraGraph.java \
+    BaseGraph.java \
+    GraphADT.java \
+    HashtableMap.java \
+    MapADT.java
 
-	rm -rf /afs/cs.wisc.edu/p/cs400-web/slu085
+# Default target
+run: compile
+	@echo "--------------------------------------------------"
+	@echo "Running WebApp on localhost..."
+	@echo "--------------------------------------------------"
+	java $(MAIN)
 
-	# cp -r . /afs/cs.wisc.edu/p/cs400-web/slu085;
-	
-	# cp -r . /afs/cs.wisc.edu/p/cs400-web/slu085;
+# Compile target
+compile: $(SOURCES)
+	javac $(SOURCES)
 
-
-runAllTests:
-	javac -cp .:../junit5.jar BackendTests.java;
-	javac -cp .:../junit5.jar FrontendTests.java;
-	java -jar ../junit5.jar -cp . -c BackendTests;
-	java -jar ../junit5.jar -cp . -c FrontendTests;
-
-clean: 
-	rm -f *.class;
+# Clean target to remove .class files
+clean:
+	rm -f *.class
